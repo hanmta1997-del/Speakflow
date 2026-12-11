@@ -396,22 +396,20 @@
     table.sf-table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed;
+      table-layout: auto;
     }
 
     table.sf-table thead th {
       position: sticky;
       top: 0;
       z-index: 5;
-      padding: 9px 6px;
+      padding: 9px 7px;
       font-size: var(--fs-sm);
       font-weight: 800;
       text-align: left;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       user-select: none;
     }
     table.sf-table thead th:nth-child(odd) { background: var(--head-even); }
@@ -419,19 +417,15 @@
     table.sf-table thead th:last-child { border-right: none; }
     table.sf-table thead th.center { text-align: center; }
 
-    table.sf-table tbody tr {
-      content-visibility: auto;
-      contain-intrinsic-size: 56px;
-    }
-
     table.sf-table tbody td {
-      padding: var(--row-py) 6px;
+      padding: var(--row-py) 7px;
       border-bottom: 1px solid var(--row-line);
       border-right: 1px solid var(--border);
       vertical-align: middle;
       cursor: pointer;
-      line-height: 1.32;
-      word-break: break-word;
+      line-height: 1.35;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
     table.sf-table tbody td:nth-child(odd) { background: var(--col-even); }
     table.sf-table tbody td:nth-child(even) { background: var(--col-odd); }
@@ -1119,13 +1113,21 @@
       .hide-mobile { display: none !important; }
       .mobile-sub-meta { display: block; }
       .status-full { display: none; }
-      .status-short { display: inline; }
-      .col-stt { width: 34px !important; font-size: 12px; }
-      .col-fav { width: 36px !important; }
-      .col-status-th { width: 42px !important; }
-      .col-act-th { width: 72px !important; }
-      .col-type-th { width: 64px !important; font-size: 11.5px; }
-      .col-chk-th { width: 34px !important; }
+      .status-short { display: inline; font-size: 16px; }
+      table.sf-table thead th,
+      table.sf-table tbody td { padding-left: 6px; padding-right: 6px; }
+      .col-main { width: 100% !important; min-width: 0; }
+      .col-stt, .col-fav, .col-status-th, .col-status, .col-act-th, .col-act, .col-type-th, .col-chk-th, .col-menu-th {
+        width: 1% !important;
+        white-space: nowrap;
+      }
+      .col-stt { font-size: 12px; padding-left: 5px !important; padding-right: 5px !important; }
+      .col-fav { padding-left: 2px !important; padding-right: 2px !important; }
+      .col-type-th { font-size: 11.5px; }
+      table.sf-table thead th.col-status-th { background: var(--head-odd) !important; }
+      table.sf-table tbody td.col-status { background: var(--col-odd); }
+      table.sf-table thead th.col-act-th { background: var(--head-even) !important; }
+      table.sf-table tbody td.col-act { background: var(--col-even); }
     }
 
     /* TABLET & DESKTOP (>= 960px) */
@@ -1220,10 +1222,10 @@
                 <tr>
                   <th class="center col-stt" style="width:44px">#</th>
                   <th class="center col-fav" style="width:38px;color:var(--amber)">★</th>
-                  <th>Từ vựng</th>
+                  <th class="col-main">Từ vựng</th>
                   <th class="hide-mobile">Nghĩa tiếng Việt</th>
                   <th class="hide-mobile">Chủ đề</th>
-                  <th class="center col-status-th" style="width:105px">Trạng thái</th>
+                  <th class="center col-status-th" style="width:105px"><span class="status-full">Trạng thái</span><span class="status-short" title="Trạng thái">✓</span></th>
                   <th class="center col-act-th" style="width:74px">Nghe</th>
                 </tr>
               </thead>
@@ -1308,9 +1310,9 @@
                 <tr>
                   <th class="center col-stt" style="width:44px">#</th>
                   <th class="center col-fav" style="width:38px;color:var(--amber)">★</th>
-                  <th>Mẫu câu tiếng Anh</th>
+                  <th class="col-main">Mẫu câu tiếng Anh</th>
                   <th class="hide-mobile">Chủ đề</th>
-                  <th class="center col-status-th" style="width:105px">Trạng thái</th>
+                  <th class="center col-status-th" style="width:105px"><span class="status-full">Trạng thái</span><span class="status-short" title="Trạng thái">✓</span></th>
                   <th class="center col-act-th" style="width:74px">Nghe</th>
                 </tr>
               </thead>
@@ -1389,7 +1391,7 @@
                 <tr>
                   <th class="center col-stt" style="width:44px">#</th>
                   <th class="center col-type-th" style="width:82px">Loại</th>
-                  <th>Tiếng Anh</th>
+                  <th class="col-main">Tiếng Anh</th>
                   <th class="hide-mobile">Nghĩa tiếng Việt</th>
                   <th class="hide-mobile">Chủ đề</th>
                   <th class="center col-act-th" style="width:74px">Nghe</th>
@@ -1509,9 +1511,9 @@
                   <th class="center col-stt" style="width:42px">#</th>
                   <th class="center col-type-th" style="width:82px">Loại</th>
                   <th class="hide-mobile">Chủ đề</th>
-                  <th>Tiếng Anh</th>
+                  <th class="col-main">Tiếng Anh</th>
                   <th class="hide-mobile">Tiếng Việt</th>
-                  <th class="center" style="width:40px">⋮</th>
+                  <th class="center col-menu-th" style="width:40px">⋮</th>
                 </tr>
               </thead>
               <tbody id="manageTbody"></tbody>
@@ -2211,16 +2213,16 @@
         <tr data-idx="${idx}" class="${it.mastered ? "mastered" : ""} ${idx === currentVocabIdx ? "selected" : ""}">
           <td class="center col-stt">${idx + 1}</td>
           <td class="center col-fav"><button type="button" class="star-btn ${it.favorite ? "" : "off"}" data-act="fav" title="Ưa thích">★</button></td>
-          <td>
+          <td class="col-main">
             <div class="col-word-main">${escapeHtml(it.word)}</div>
             <div class="mobile-sub-meta">${escapeHtml(it.meaning)}</div>
           </td>
           <td class="hide-mobile">${escapeHtml(it.meaning)}</td>
           <td class="hide-mobile">${escapeHtml(it.topic)}</td>
           <td class="center col-status" data-act="status">
-            <span class="status-chip"><span class="status-full">${it.mastered ? "✔ Đã thuộc" : "Chưa thuộc"}</span><span class="status-short">${it.mastered ? "✔" : "○"}</span></span>
+            <span class="status-chip"><span class="status-full">${it.mastered ? "✓ Đã thuộc" : "Chưa thuộc"}</span><span class="status-short">${it.mastered ? "✓" : "○"}</span></span>
           </td>
-          <td class="center">
+          <td class="center col-act">
             <div class="row-actions-inline">
               <button type="button" class="icon-btn" data-act="speak" title="Phát âm">🔊</button>
               <button type="button" class="icon-btn" data-act="menu" title="Tùy chọn">⋮</button>
@@ -2402,15 +2404,15 @@
         <tr data-idx="${idx}" class="${it.mastered ? "mastered" : ""} ${idx === currentPhraseIdx ? "selected" : ""}">
           <td class="center col-stt">${idx + 1}</td>
           <td class="center col-fav"><button type="button" class="star-btn ${it.favorite ? "" : "off"}" data-act="fav">★</button></td>
-          <td>
+          <td class="col-main">
             <div class="col-word-main">${escapeHtml(it.phrase)}</div>
             <div class="mobile-sub-meta">${escapeHtml(it.meaning)}</div>
           </td>
           <td class="hide-mobile">${escapeHtml(it.topic)}</td>
           <td class="center col-status" data-act="status">
-            <span class="status-chip"><span class="status-full">${it.mastered ? "✔ Đã thuộc" : "Chưa thuộc"}</span><span class="status-short">${it.mastered ? "✔" : "○"}</span></span>
+            <span class="status-chip"><span class="status-full">${it.mastered ? "✓ Đã thuộc" : "Chưa thuộc"}</span><span class="status-short">${it.mastered ? "✓" : "○"}</span></span>
           </td>
-          <td class="center">
+          <td class="center col-act">
             <div class="row-actions-inline">
               <button type="button" class="icon-btn" data-act="speak">🔊</button>
               <button type="button" class="icon-btn" data-act="menu">⋮</button>
@@ -2574,13 +2576,13 @@
           <tr data-idx="${idx}" class="${it.mastered ? "mastered" : ""} ${idx === currentFavIdx ? "selected" : ""}">
             <td class="center col-stt">${idx + 1}</td>
             <td class="center col-type-th">${k === "vocab" ? "Từ" : "Câu"}</td>
-            <td>
+            <td class="col-main">
               <div class="col-word-main">${escapeHtml(en)}</div>
               <div class="mobile-sub-meta">${escapeHtml(it.meaning)}</div>
             </td>
             <td class="hide-mobile">${escapeHtml(it.meaning)}</td>
             <td class="hide-mobile">${escapeHtml(it.topic)}</td>
-            <td class="center">
+            <td class="center col-act">
               <div class="row-actions-inline">
                 <button type="button" class="icon-btn" data-act="speak">🔊</button>
                 <button type="button" class="icon-btn" data-act="menu">⋮</button>
@@ -2953,12 +2955,12 @@
             <td class="center col-stt">${idx + 1}</td>
             <td class="center col-type-th">${k === "vocab" ? "Từ" : "Câu"}</td>
             <td class="hide-mobile">${escapeHtml(it.topic)}</td>
-            <td>
+            <td class="col-main">
               <div class="col-word-main">${escapeHtml(en)}</div>
               <div class="mobile-sub-meta">${escapeHtml(it.meaning)} • ${escapeHtml(it.topic)}</div>
             </td>
             <td class="hide-mobile">${escapeHtml(it.meaning)}</td>
-            <td class="center"><button type="button" class="icon-btn" data-act="menu">⋮</button></td>
+            <td class="center col-menu-th"><button type="button" class="icon-btn" data-act="menu">⋮</button></td>
           </tr>
         `;
       }).join("");
